@@ -15,7 +15,7 @@ export default function App() {
 
     const shape = new THREE.Mesh(
       new THREE.TorusKnotGeometry(1.3, 0.4, 120, 16),
-      new THREE.MeshBasicMaterial({ color: 0x8b5cf6, wireframe: true })
+      new THREE.MeshBasicMaterial({ color: 0x38e8ff, wireframe: true })
     );
     scene.add(shape);
 
