@@ -15,17 +15,35 @@ export default function App() {
 
     const shape = new THREE.Mesh(
       new THREE.TorusKnotGeometry(1.3, 0.4, 120, 16),
-      new THREE.MeshBasicMaterial({ color: 0x38e8ff, wireframe: true })
+      new THREE.MeshBasicMaterial({ color: 0x64748b, wireframe: true, transparent: true, opacity: 0.5 })
     );
+    shape.position.z = -2;
     scene.add(shape);
 
+    const mouse = { x: 0, y: 0 };
+    const move = (e) => {
+      mouse.x = e.clientX / window.innerWidth - 0.5;
+      mouse.y = e.clientY / window.innerHeight - 0.5;
+    };
+    window.addEventListener("pointermove", move);
+
+    const resize = () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    };
+    window.addEventListener("resize", resize);
+
     renderer.setAnimationLoop(() => {
-      shape.rotation.x += 0.005;
-      shape.rotation.y += 0.008;
+      // shape aaram se pointer ki taraf ghoomti hai
+      shape.rotation.y += (mouse.x * 4 - shape.rotation.y) * 0.05;
+      shape.rotation.x += (mouse.y * 4 - shape.rotation.x) * 0.05;
       renderer.render(scene, camera);
     });
 
     return () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("resize", resize);
       renderer.setAnimationLoop(null);
       renderer.domElement.remove();
       renderer.dispose();
@@ -36,7 +54,7 @@ export default function App() {
     <main>
       <div ref={box} style={{ position: "fixed", inset: 0, zIndex: -1 }} />
       <h1>Hi, I'm Irfan</h1>
-      <p>Welcome to my 3D portfolio</p>
+      <p>Welcome to my website</p>
     </main>
   );
 }
