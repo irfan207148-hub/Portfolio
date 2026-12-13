@@ -1,8 +1,23 @@
+import { useEffect } from "react";
 import Background from "./Background.jsx";
 
 const skills = ["HTML", "CSS", "JavaScript", "React", "Node.js", "Three.js", "Python", "Git & GitHub"];
 
 export default function App() {
+  // section screen par aaye to "show" class lagti hai
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle("show", entry.isIntersecting);
+        });
+      },
+      { threshold: 0.4 }
+    );
+    document.querySelectorAll("#about, #skills").forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <main>
       <Background />
@@ -33,8 +48,10 @@ export default function App() {
         <div className="card">
           <h2>My Skills</h2>
           <div className="skills">
-            {skills.map((skill) => (
-              <span key={skill}>{skill}</span>
+            {skills.map((skill, i) => (
+              <span key={skill} style={{ transitionDelay: `${i * 0.12}s` }}>
+                {skill}
+              </span>
             ))}
           </div>
         </div>
