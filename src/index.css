@@ -188,3 +188,46 @@ p {
 @keyframes hover-float {
   to { translate: 0 -8px; }
 }
+
+.project {
+  margin-top: 16px;
+  padding: 20px;
+  border: 1px solid #a78bfa77;
+  border-radius: 12px;
+  background: #8b5cf611;
+  transition: transform 0.15s;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.button {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 1px solid #38bdf8;
+  border-radius: 8px;
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: #38bdf8;
+  color: #02030a;
+}
+
+/* mobile */
+@media (max-width: 600px) {
+  nav {
+    gap: 12px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+  .card {
+    padding: 24px 16px;
+  }
+}
