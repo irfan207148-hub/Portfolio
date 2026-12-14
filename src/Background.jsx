@@ -51,6 +51,8 @@ export default function Background() {
 
     const atom = new THREE.Group();
     atom.position.z = -1;
+    atom.position.x = window.innerWidth < 700 ? 0 : 3;
+    atom.position.y = window.innerWidth < 700 ? 2.6 : 0;
     scene.add(atom);
 
     const nucleus = new THREE.Mesh(
