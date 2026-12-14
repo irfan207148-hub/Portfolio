@@ -231,3 +231,24 @@ p {
     padding: 24px 16px;
   }
 }
+
+/* naam ko numaya karna */
+#home {
+  background: radial-gradient(ellipse 60% 24% at 50% 50%, #02030af0 35%, transparent 100%);
+}
+
+#home h1 {
+  font-size: clamp(2.4rem, 9vw, 6rem);
+  color: #fff;
+  background: none;
+  animation: none;
+  filter: none;
+  text-shadow: 0 0 8px #000, 0 0 20px #38bdf8, 0 0 45px #6366f1;
+}
+
+#home p {
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 0 6px #000, 0 0 14px #000;
+}
