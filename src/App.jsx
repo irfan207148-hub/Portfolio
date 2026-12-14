@@ -1,45 +1,19 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Background from "./Background.jsx";
 
 const email = "irfan207148@gmail.com";
 const linkedin = "https://www.linkedin.com/in/muhammad-irfan-472b76391";
 const github = "https://github.com/irfan207148-hub";
 
-const roles = ["Full Stack Developer", "BS Computer Science Student", "Learning Machine Learning and AI"];
 const skills = ["HTML", "CSS", "JavaScript", "React", "Node.js", "Three.js", "Python", "Git & GitHub"];
 
 const projects = [
   {
     name: "3D Portfolio",
     text: "My personal website with a space background and a 3D atom, built with React and Three.js.",
-    link: "https://github.com/irfan207148-hub/Portfolio",
+    link: github,
   },
 ];
-
-// typing effect
-function Typing() {
-  const [role, setRole] = useState(0);
-  const [length, setLength] = useState(0);
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    const full = roles[role].length;
-    let delay = deleting ? 40 : 90;
-    if (!deleting && length === full) delay = 1500; // thora rukta hai
-
-    const timer = setTimeout(() => {
-      if (!deleting && length === full) setDeleting(true);
-      else if (deleting && length === 0) {
-        setDeleting(false);
-        setRole((role + 1) % roles.length);
-      } else setLength(length + (deleting ? -1 : 1));
-    }, delay);
-
-    return () => clearTimeout(timer);
-  }, [role, length, deleting]);
-
-  return <p>{roles[role].slice(0, length)}|</p>;
-}
 
 // mouse ke saath card jhukta hai
 const tilt = (e) => {
@@ -78,7 +52,7 @@ export default function App() {
 
       <section id="home">
         <h1>Muhammad Irfan</h1>
-        <Typing />
+        <p>Full Stack Developer | Learning Machine Learning and AI</p>
       </section>
 
       <section id="about">
